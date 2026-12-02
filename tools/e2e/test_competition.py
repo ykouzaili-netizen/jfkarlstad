@@ -258,21 +258,28 @@ with sync_playwright() as p:
     pub.screenshot(path=str(OUT / "tavling-oppen.png"), full_page=True)
 
     # Röstning pågår, utan länk
+    set_dates(adm, now - timedelta(days=9), now - timedelta(days=5), now + timedelta(days=1), now + timedelta(days=3), vote_url="https://forms.gle/exempel")
+    fresh(pub, "#delta")
+    check(pub.locator(".t-card--vote a[href='/tavling?rosta#delta']").count() == 1 and pub.locator(".t-card--vote a[href='https://forms.gle/exempel']").count() == 0, "före röstningen leder knappen (när läget byts vid midnatt) till bidragen, inte direkt till formuläret")
+
     set_dates(adm, now - timedelta(days=9), now - timedelta(days=5), now - timedelta(days=1), now + timedelta(days=2), vote_url="")
     fresh(pub, "#delta")
     check(pub.locator(".jfk-tavling").get_attribute("data-state") == "voting", "läget blir ”röstning”")
-    check(visible_text(pub, ".t-card--submit .t-status") == ["Stängd"] and visible_text(pub, ".t-card--vote .t-status") == ["Röstning pågår"], "Delta stängd, Rösta pågår")
-    check(pub.locator(".t-card--vote .t-note:visible").count() == 1 and "läggs upp" in pub.locator(".t-card--vote .t-note:visible").inner_text(), "utan länk visas en förklaring i stället för knappen")
+    check(pub.locator(".t-card--submit").count() == 0 and visible_text(pub, ".t-ballot .t-status") == ["Röstning pågår"], "under röstningen: inget inlämningskort, Rösta pågår")
+    check(pub.locator(".t-ballot-cta .t-note").count() == 1 and "läggs upp" in pub.locator(".t-ballot-cta .t-note").inner_text(), "utan länk visas en förklaring i stället för knappen")
     check([t.lower() for t in visible_text(pub, ".t-countdown-label > span")] == ["röstningen stänger om"], "nedräkningen räknar mot att röstningen stänger")
 
     # Röstning med länk
     set_dates(adm, now - timedelta(days=9), now - timedelta(days=5), now - timedelta(days=1), now + timedelta(days=2), vote_url="https://forms.gle/exempel")
     fresh(pub, "#delta")
-    vote = pub.locator(".t-card--vote a.t-btn-gold")
+    vote = pub.locator(".t-ballot-cta a.t-btn-gold")
     check(vote.is_visible() and vote.get_attribute("href") == "https://forms.gle/exempel" and vote.get_attribute("target") == "_blank", "knappen Till röstningen leder till enkäten i ny flik")
     check(pub.locator(".t-entry").count() == 2 and "Anna" not in pub.content(), "under röstningen visas bidragen utan namn – inte ens i koden")
-    pub.click(".t-filter button[data-filter=merch]")
-    check(pub.locator(".t-entry:visible").count() == 1, "filtret visar bara Merch")
+    cats_ = pub.locator(".t-ballot-cat")
+    check(cats_.count() == 2 and all(cats_.nth(i).locator(".t-entry").count() == 1 for i in range(2)), "bidragen visas per kategori i röstningsavsnittet")
+    last_entry = pub.locator(".t-ballot .t-entry").last.bounding_box()
+    check(last_entry["y"] < vote.bounding_box()["y"], "alla bidrag står före knappen till formuläret")
+    check("1 bidrag" in pub.locator(".t-ballot-cat-title").first.inner_text().lower(), "antalet bidrag står vid kategorin")
     pub.screenshot(path=str(OUT / "tavling-rostning.png"), full_page=True)
     share = pub.locator("[data-share]")
     check(len((share.get_attribute("data-collage") or "").split("|")) == 2 and share.get_attribute("data-vote-title") == "Rösta nu!", "under röstningen: bidragen som bakgrund och Rösta nu! på Instagram-bilden")

@@ -23,7 +23,7 @@ import {
   type Phase,
 } from "../lib/competition.js";
 import type { RequestContext } from "../router.js";
-import { barWidthCss, entriesSection, kitSection, swatchCss } from "./competition-kit.js";
+import { barWidthCss, entriesSection, entryCats, entryTile, kitSection, swatchCss } from "./competition-kit.js";
 import { loadEntries, loadResources } from "../lib/competition.js";
 import { ASSET_VERSION, layout, picture } from "../views/layout.js";
 import { icon, type IconName } from "../views/icons.js";
@@ -421,7 +421,45 @@ export async function competitionPage(c: RequestContext): Promise<Response> {
   const voteUrl = safeUrl(s.comp_vote_url);
   const hasVoteUrl = Boolean(s.comp_vote_url && voteUrl && voteUrl !== "#");
   const voteFacts = s.comp_vote_facts.split("|").map((x) => x.trim()).filter(Boolean);
-  const voteCard = html`<article class="t-card t-card--vote" aria-labelledby="rosta-rubrik"${states(VOTE_STATES, phase)}>
+  const factList = voteFacts.length ? html`<ul class="t-vote-facts"${ek(s, "comp_vote_facts")}>${voteFacts.map((f) => html`<li>${f}</li>`)}</ul>` : "";
+  const voteButton = html`<a class="t-btn t-btn-gold t-btn-block" href="${voteUrl}" target="_blank" rel="noopener"${ek(s, "comp_vote_url")}>${s.comp_vote_button}${icon("external", "icon icon-sm")}${newTab}</a>`;
+  // Bidragen ska synas innan besökaren går till formuläret. Om sidan hämtades före röstningen (och tavling.js
+  // byter läge vid midnatt) finns inga bidrag i sidan – då laddar knappen om sidan i stället.
+  const openAction = !hasVoteUrl
+    ? html`<p class="t-note"${when("open", voteState)}${ek(s, "comp_vote_missing")}>${s.comp_vote_missing}</p>`
+    : phase === "voting"
+      ? html`<a class="t-btn t-btn-gold t-btn-block" href="${voteUrl}" target="_blank" rel="noopener"${when("open", voteState)}${ek(s, "comp_vote_url")}>${s.comp_vote_button}${icon("external", "icon icon-sm")}${newTab}</a>`
+      : html`<a class="t-btn t-btn-gold t-btn-block" href="/tavling?rosta#delta"${when("open", voteState)}${ek(s, "comp_vote_see_entries")}>${s.comp_vote_see_entries}${icon("arrowDown", "icon icon-sm")}</a>`;
+
+  // Under röstningen (och när bidragen är inlagda): hela röstningen i ett avsnitt – alla bidrag per kategori först,
+  // knappen till formuläret sist. Inlämningskortet behövs inte längre.
+  const cats = entryCats(s).filter((cat) => entries.some((e) => e.category === cat.id));
+  const ballot =
+    phase === "voting" && entries.length
+      ? html`<section class="t-ballot" id="rosta" aria-labelledby="rosta-rubrik">
+          <header class="t-ballot-head">
+            <div>
+              <p class="t-card-kicker">${period(d.voteStart, d.voteEnd)}</p>
+              <h2 class="t-h2" id="rosta-rubrik"${ek(s, "comp_vote_title")}>${s.comp_vote_title}</h2>
+              <p class="t-text-lg"${ek(s, "comp_vote_text")}>${s.comp_vote_text}</p>
+            </div>
+            <p class="t-card-status">${cardBadge("comp_vote_open", "open", "open", "is-open")}</p>
+          </header>
+          ${factList}
+          ${cats.map(
+            (cat) => html`<section class="t-ballot-cat" aria-labelledby="rosta-${cat.id}">
+              <h3 class="t-ballot-cat-title" id="rosta-${cat.id}">${cat.label}<span class="t-ballot-count"${ek(s, "comp_vote_cat_count")}>${fill(s.comp_vote_cat_count, { antal: String(entries.filter((e) => e.category === cat.id).length) })}</span></h3>
+              <ul class="t-entry-grid">${entries.filter((e) => e.category === cat.id).map((e) => entryTile(s, e, cats, false, false))}</ul>
+            </section>`,
+          )}
+          <div class="t-ballot-cta">
+            <p${ek(s, "comp_vote_ready")}>${s.comp_vote_ready}</p>
+            ${hasVoteUrl ? voteButton : html`<p class="t-note"${ek(s, "comp_vote_missing")}>${s.comp_vote_missing}</p>`}
+          </div>
+        </section>`
+      : null;
+
+  const voteCard =html`<article class="t-card t-card--vote" aria-labelledby="rosta-rubrik"${states(VOTE_STATES, phase)}>
     <header class="t-card-head">
       ${badge("ballot", "t-ico t-ico-lg")}
       <div>
@@ -435,12 +473,10 @@ export async function competitionPage(c: RequestContext): Promise<Response> {
       </p>
     </header>
     <p${ek(s, "comp_vote_text")}>${s.comp_vote_text}</p>
-    ${voteFacts.length ? html`<ul class="t-vote-facts"${ek(s, "comp_vote_facts")}>${voteFacts.map((f) => html`<li>${f}</li>`)}</ul>` : ""}
+    ${factList}
     <div class="t-ballot-art" aria-hidden="true">${ballotArt()}</div>
     <div class="t-card-foot">
-      ${hasVoteUrl
-        ? html`<a class="t-btn t-btn-gold t-btn-block" href="${voteUrl}" target="_blank" rel="noopener"${when("open", voteState)}${ek(s, "comp_vote_url")}>${s.comp_vote_button}${icon("external", "icon icon-sm")}${newTab}</a>`
-        : html`<p class="t-note"${when("open", voteState)}${ek(s, "comp_vote_missing")}>${s.comp_vote_missing}</p>`}
+      ${openAction}
       <p class="t-note"${when("soon", voteState)}${ek(s, "comp_vote_before_text")}>${fill(s.comp_vote_before_text, { datum: dayMonth(d.voteStart) })}</p>
       <a class="t-btn t-btn-outline t-btn-block" href="/tavling/kalender.ics" download${when("soon", voteState)}${ek(s, "comp_calendar")}>${icon("calendar", "icon icon-sm")}${s.comp_calendar}</a>
       <p class="t-note"${when("closed", voteState)}${ek(s, "comp_vote_closed_text")}>${s.comp_vote_closed_text}</p>
@@ -448,11 +484,12 @@ export async function competitionPage(c: RequestContext): Promise<Response> {
   </article>`;
 
   const takePanel = html`<section class="t-panel" id="delta" aria-labelledby="flik-delta" data-panel>
-    <header class="t-panel-head">
-      <h2 class="t-h2"${ek(s, "comp_take_title")}>${s.comp_take_title}</h2>
-    </header>
-    <div class="t-cards">${submitCard}${voteCard}</div>
-    ${entriesSection(s, entries, phase)}
+    ${ballot
+      ? ""
+      : html`<header class="t-panel-head">
+          <h2 class="t-h2"${ek(s, "comp_take_title")}>${s.comp_take_title}</h2>
+        </header>`}
+    ${ballot ?? html`<div class="t-cards">${submitCard}${voteCard}</div>${entriesSection(s, entries, phase)}`}
     ${kitSection(s, resources, phase, entries)}
   </section>`;
 

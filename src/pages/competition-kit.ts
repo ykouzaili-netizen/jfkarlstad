@@ -67,13 +67,37 @@ export function barWidthCss(): string {
   return css;
 }
 
-export function entriesSection(s: Settings, entries: EntryRow[], phase: Phase): SafeHtml | string {
-  if (!entries.length || (phase !== "voting" && phase !== "done")) return "";
-  const done = phase === "done";
-  const cats: { id: EntryRow["category"]; label: string }[] = [
+export type EntryCat = { id: EntryRow["category"]; label: string };
+
+export function entryCats(s: Settings): EntryCat[] {
+  return [
     { id: "marke", label: s.comp_cat_badge_title },
     { id: "merch", label: s.comp_cat_merch_title },
   ];
+}
+
+/** Ett bidrag som ruta (bild, kod och kategori; namn och vinnare bara efter röstningen). */
+export function entryTile(s: Settings, e: EntryRow, cats: EntryCat[], done: boolean, showCat = true): SafeHtml {
+  const name = fill(s.comp_entry_code, { kod: e.code });
+  const cat = cats.find((c) => c.id === e.category)?.label ?? "";
+  const full = e.image_key ? mediaUrl(e.image_key) : null;
+  return html`<li class="t-entry${done && e.winner ? " is-winner" : ""}" data-category="${e.category}">
+    <a class="t-entry-media" href="${full ?? "#"}" target="_blank" rel="noopener">
+      ${e.image_key ? picture(e.image_key, { alt: e.alt || `${name}, ${cat}`, sizes: "(min-width: 900px) 280px, 50vw", width: 600, height: 600 }) : ""}
+      <span class="sr-only"> – visa i full storlek (öppnas i ny flik)</span>
+    </a>
+    <div class="t-entry-body">
+      <p class="t-entry-name"><span${ek(s, "comp_entry_code")}>${name}</span>${showCat ? html`<span class="t-entry-cat">${cat}</span>` : ""}</p>
+      ${done && e.designer ? html`<p class="t-entry-by"${ek(s, "comp_entry_by")}>${fill(s.comp_entry_by, { namn: e.designer })}</p>` : ""}
+      ${done && e.winner ? html`<p class="t-entry-win"${ek(s, "comp_entry_winner")}>${icon("trophy", "icon icon-sm")}${s.comp_entry_winner}</p>` : ""}
+    </div>
+  </li>`;
+}
+
+export function entriesSection(s: Settings, entries: EntryRow[], phase: Phase): SafeHtml | string {
+  if (!entries.length || (phase !== "voting" && phase !== "done")) return "";
+  const done = phase === "done";
+  const cats = entryCats(s);
   const present = cats.filter((c) => entries.some((e) => e.category === c.id));
   return html`<section class="t-block t-entries" aria-labelledby="bidragen" data-entries>
     <div class="t-entries-head">
@@ -92,22 +116,7 @@ export function entriesSection(s: Settings, entries: EntryRow[], phase: Phase): 
     </div>
     ${done ? resultsChart(s, entries, cats) : ""}
     <ul class="t-entry-grid">
-      ${entries.map((e) => {
-        const name = fill(s.comp_entry_code, { kod: e.code });
-        const cat = cats.find((c) => c.id === e.category)?.label ?? "";
-        const full = e.image_key ? mediaUrl(e.image_key) : null;
-        return html`<li class="t-entry${done && e.winner ? " is-winner" : ""}" data-category="${e.category}">
-          <a class="t-entry-media" href="${full ?? "#"}" target="_blank" rel="noopener">
-            ${e.image_key ? picture(e.image_key, { alt: e.alt || `${name}, ${cat}`, sizes: "(min-width: 900px) 280px, 50vw", width: 600, height: 600 }) : ""}
-            <span class="sr-only"> – visa i full storlek (öppnas i ny flik)</span>
-          </a>
-          <div class="t-entry-body">
-            <p class="t-entry-name"><span${ek(s, "comp_entry_code")}>${name}</span><span class="t-entry-cat">${cat}</span></p>
-            ${done && e.designer ? html`<p class="t-entry-by"${ek(s, "comp_entry_by")}>${fill(s.comp_entry_by, { namn: e.designer })}</p>` : ""}
-            ${done && e.winner ? html`<p class="t-entry-win"${ek(s, "comp_entry_winner")}>${icon("trophy", "icon icon-sm")}${s.comp_entry_winner}</p>` : ""}
-          </div>
-        </li>`;
-      })}
+      ${entries.map((e) => entryTile(s, e, cats, done))}
     </ul>
   </section>`;
 }
