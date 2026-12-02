@@ -1341,7 +1341,34 @@ export const PAGES = [
       text("comp_vote_closed_text", "Rösta – text efter röstningen", "Tack för alla röster! Vinnarna presenteras här inom kort.", { more: true }),
       text("comp_vote_missing", "Rösta – text om länken saknas", "Länken till röstningen läggs upp här när röstningen öppnar.", { more: true }),
       text("comp_vote_button", "Rösta – knapp", "Till röstningen", small),
-      text("comp_vote_facts", "Rösta – fakta", "Bara för JFK:s medlemmar|En röst per kategori|Kontrolleras mot medlemslistan", { ...small, help: "Skilj punkterna åt med |." }),
+      text("comp_vote_facts", "Rösta – fakta", "Bara för JFK:s medlemmar|En röst per kategori|Kontrolleras mot medlemslistan", { ...small, help: "Skilj punkterna åt med |. Töm fältet för att inte visa några punkter." }),
+      choice("comp_vote_cols", "Röstningen – bidrag per rad på dator", "4", [
+        { value: "2", label: "2 – stora bilder" },
+        { value: "3", label: "3" },
+        { value: "4", label: "4" },
+        { value: "5", label: "5 – små bilder" },
+      ], { required: true, help: "Bidragen visas under röstningen, före knappen till formuläret. I mobilen står alltid två i bredd. Lägg till, ändra och ta bort bidrag under Innehåll → Tävlingen → Bidrag – antalet räknas ut av sig självt." }),
+      choice("comp_vote_shape_marke", "Röstningen – bildernas form: märken", "kvadrat", [
+        { value: "kvadrat", label: "Kvadratiska" },
+        { value: "staende", label: "Stående (4:5)" },
+        { value: "liggande", label: "Liggande (4:3)" },
+        { value: "bred", label: "Breda (16:9)" },
+      ], { required: true }),
+      choice("comp_vote_shape_merch", "Röstningen – bildernas form: merch", "liggande", [
+        { value: "kvadrat", label: "Kvadratiska" },
+        { value: "staende", label: "Stående (4:5)", hint: "Ett plagg per bild" },
+        { value: "liggande", label: "Liggande (4:3)", hint: "Fram- och baksida bredvid varandra" },
+        { value: "bred", label: "Breda (16:9)" },
+      ], { required: true }),
+      choice("comp_vote_fit", "Röstningen – bilden i rutan", "hela", [
+        { value: "hela", label: "Visa hela bilden", hint: "Med luft runt om – inget av designen skärs bort" },
+        { value: "fyll", label: "Fyll rutan", hint: "Kanterna kan skäras bort" },
+      ], { required: true }),
+      choice("comp_vote_count_show", "Röstningen – visa antal bidrag vid kategorin", "ja", [
+        { value: "ja", label: "Ja, t.ex. ”4 bidrag”" },
+        { value: "nej", label: "Nej" },
+      ], { required: true }),
+      ...colorSet("tavling_vote", "Röstningen", "Tomt (”Standard”) = samma färger som resten av tävlingssidan. Väljer du en bakgrund får röstningen en egen färgad yta; bidragen och rutan med knappen behåller kortens färger."),
     ]),
     sec("bidrag", "Bidragen", [
       text("comp_entries_title", "Rubrik", "Bidragen"),

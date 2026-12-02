@@ -461,6 +461,19 @@ export function pageExtraColorCss(s: Settings, pageId: string | null): string {
       if (page.accent) vars += `--c-accent:${page.accent};--c-on-accent:${readableOn(page.accent)};`;
       css += `.jfk-tavling.jfk-tavling{${vars}}`;
     }
+    // Röstningen: en egen färgad yta. Korten (bidragen, rutan med knappen) behåller sina färger.
+    const vote = pickColors(s, "tavling_vote");
+    if (anyColor(vote)) {
+      const text = vote.text || (vote.bg ? readableOn(vote.bg) : "");
+      const base = vote.bg || "var(--t-paper)";
+      let box = "";
+      if (vote.bg) box += `background:${vote.bg};padding:clamp(20px,4vw,48px);border-radius:var(--t-radius);`;
+      const detail = vote.accent || (vote.bg ? text : "");
+      if (detail) box += `--t-gold-text:${detail};--t-gold-tint:color-mix(in srgb,${detail} 22%,transparent);`;
+      if (vote.accent) box += `--t-gold:${vote.accent};`;
+      css += `.jfk-tavling .t-ballot{${box}}`;
+      if (text) css += `.jfk-tavling :is(.t-ballot-head,.t-ballot-cat-title){color:${text};--t-text:${text};--t-muted:color-mix(in srgb,${text} 78%,${base});--t-line:color-mix(in srgb,${text} 18%,${base})}`;
+    }
     const top = pickColors(s, "tavling_top");
     if (anyColor(top)) {
       let vars = "";
@@ -552,6 +565,7 @@ export function markColorAreas(s: Settings, body: string, pageId: string | null)
   if (pageId === "startsida") first(/<section class="hero\b[^>]*>/, "home_hero");
   if (pageId === "tavling") {
     first(/<section class="t-hero\b[^>]*>/, "tavling_top");
+    first(/<section class="t-ballot\b[^>]*>/, "tavling_vote");
     first(/<div class="jfk-tavling\b[^>]*>/, "tavling_page");
   }
   if (pageId === "butik") {

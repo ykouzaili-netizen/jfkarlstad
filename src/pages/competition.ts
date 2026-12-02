@@ -436,7 +436,7 @@ export async function competitionPage(c: RequestContext): Promise<Response> {
   const cats = entryCats(s).filter((cat) => entries.some((e) => e.category === cat.id));
   const ballot =
     phase === "voting" && entries.length
-      ? html`<section class="t-ballot" id="rosta" aria-labelledby="rosta-rubrik">
+      ? html`<section class="t-ballot t-ballot--cols-${["2", "3", "4", "5"].includes(s.comp_vote_cols) ? s.comp_vote_cols : "4"}${s.comp_vote_fit === "fyll" ? " t-ballot--fyll" : ""}" id="rosta" aria-labelledby="rosta-rubrik">
           <header class="t-ballot-head">
             <div>
               <p class="t-card-kicker">${period(d.voteStart, d.voteEnd)}</p>
@@ -447,8 +447,8 @@ export async function competitionPage(c: RequestContext): Promise<Response> {
           </header>
           ${factList}
           ${cats.map(
-            (cat) => html`<section class="t-ballot-cat" aria-labelledby="rosta-${cat.id}">
-              <h3 class="t-ballot-cat-title" id="rosta-${cat.id}">${cat.label}<span class="t-ballot-count"${ek(s, "comp_vote_cat_count")}>${fill(s.comp_vote_cat_count, { antal: String(entries.filter((e) => e.category === cat.id).length) })}</span></h3>
+            (cat) => html`<section class="t-ballot-cat t-shape-${shapeOf(cat.id === "merch" ? s.comp_vote_shape_merch : s.comp_vote_shape_marke)}" aria-labelledby="rosta-${cat.id}">
+              <h3 class="t-ballot-cat-title" id="rosta-${cat.id}">${cat.label}${s.comp_vote_count_show === "nej" ? "" : html`<span class="t-ballot-count"${ek(s, "comp_vote_cat_count")}>${fill(s.comp_vote_cat_count, { antal: String(entries.filter((e) => e.category === cat.id).length) })}</span>`}</h3>
               <ul class="t-entry-grid">${entries.filter((e) => e.category === cat.id).map((e) => entryTile(s, e, cats, false, false))}</ul>
             </section>`,
           )}
@@ -551,6 +551,11 @@ function photosSection(s: Settings): SafeHtml | string {
       )}
     </ul>
   </section>`;
+}
+
+/** Bildformen för en kategori i röstningen (Texter och sidor). */
+function shapeOf(v: string): string {
+  return ["kvadrat", "staende", "liggande", "bred"].includes(v) ? v : "kvadrat";
 }
 
 function capitalize(t: string): string {

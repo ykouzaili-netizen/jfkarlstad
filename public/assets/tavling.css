@@ -1135,3 +1135,23 @@
   .jfk-tavling .t-panel[hidden] { display: block !important; }
   .jfk-tavling .t-rule, .jfk-tavling .t-card, .jfk-tavling .t-cat { break-inside: avoid; box-shadow: none; }
 }
+
+/* Röstningen: valen under Texter och sidor → Merch- och märkestävlingen (bidrag per rad, bildform, passform). */
+@media (min-width: 700px) {
+  .jfk-tavling .t-ballot--cols-2 .t-entry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .jfk-tavling .t-ballot--cols-5 .t-entry-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1040px) {
+  .jfk-tavling .t-ballot--cols-3 .t-entry-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .jfk-tavling .t-ballot--cols-5 .t-entry-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+}
+.jfk-tavling .t-shape-staende .t-entry-media { aspect-ratio: 4 / 5; }
+.jfk-tavling .t-shape-liggande .t-entry-media { aspect-ratio: 4 / 3; }
+.jfk-tavling .t-shape-bred .t-entry-media { aspect-ratio: 16 / 9; }
+.jfk-tavling :is(.t-shape-liggande, .t-shape-bred) .t-entry-media img { padding: 5%; }
+.jfk-tavling .t-ballot--fyll .t-entry-media img { object-fit: cover; padding: 0; }
+/* Bilden fyller rutan i den valda formen (annars kan bildens egen höjd sträcka ut rutan). */
+.jfk-tavling .t-ballot .t-entry-media { position: relative; overflow: hidden; }
+.jfk-tavling .t-ballot .t-entry-media :is(picture, img) { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Bidragens bilder ligger på kortets färg, så att foton med vit eller ljusgrå bakgrund smälter in i kortet. */
+.jfk-tavling .t-ballot .t-entry-media { background: var(--t-card); border-bottom: 1px solid var(--t-line); }
