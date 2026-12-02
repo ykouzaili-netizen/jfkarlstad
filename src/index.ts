@@ -1,5 +1,4 @@
 import { ensureCommitteeSchema } from "./lib/committees.js";
-import { importCompetitionEntries } from "./lib/comp-import.js";
 import { ensureInstagramSchema } from "./lib/instagram.js";
 import { LAYOUT_PREFIX, PAGE_LAYOUTS, pageIdForPath } from "./lib/pagelayout.js";
 import { escapeHtml } from "./lib/html.js";
@@ -259,8 +258,6 @@ export default {
       // Utskottstabellen (och flytten av den gamla listan) för adminpanelens Utskott och bildbanken.
       // Hela adminpanelen: bildbanken och raderingar räknar även med utskottens bilder. Körs en gång per instans.
       if (url.pathname.startsWith("/admin")) await ensureCommitteeSchema(env.DB);
-      // ENGÅNGSIMPORT av tävlingens bidrag (december 2026) – se src/lib/comp-import.ts. Ta bort efteråt.
-      if (url.pathname === "/tavling" || url.pathname.startsWith("/admin")) await importCompetitionEntries(env, url.origin);
       const match = router.match(req.method, url.pathname);
       if (match === "method-not-allowed") return new Response("Metoden stöds inte", { status: 405, headers: { Allow: "GET, HEAD, POST" } });
       if (!match) {
