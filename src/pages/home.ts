@@ -113,7 +113,6 @@ function hero(s: Settings, next: EventRow | undefined): SafeHtml {
     ${slideshow
       ? html`<button class="hero-slides-pause" type="button" hidden data-slides-control aria-pressed="false"><span class="slides-pause-icon" aria-hidden="true"></span><span class="sr-only">Pausa bildspelet</span></button>`
       : ""}
-    <a class="hero-scroll" href="#efter-toppen"${ek(s, "hero_scroll")}><span class="hero-scroll-label">${s.hero_scroll}</span><span class="hero-scroll-icon" aria-hidden="true">${icon("arrowDown", "icon icon-sm")}</span></a>
   </section>`;
 }
 

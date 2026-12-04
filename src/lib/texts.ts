@@ -214,7 +214,6 @@ export const PAGES = [
         { value: "mitten", label: "I mitten av bilden" },
       ], { required: true }),
       text("hero_next_label", "Etikett på rutan med nästa evenemang", "Nästa evenemang", small),
-      text("hero_scroll", "Text vid pilen längst ned", "Scrolla vidare", small),
       ...colorSet("home_hero", "Toppen", "Bakgrunden och textfärgen gäller när ingen bild är vald – med en bild ligger texten alltid vit på en mörk ton, så att den syns. Detaljerna (t.ex. linjen vid etiketten) gäller alltid."),
     ]),
     sec("partners", "Samarbetspartners", [
