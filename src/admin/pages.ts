@@ -1,6 +1,6 @@
 import { brokenLinkCount } from "./link-check.js";
 import { html, paragraphs, raw, type SafeHtml } from "../lib/html.js";
-import { DEFAULT_SETTINGS, HEADING_FONTS, INTRO_STYLES, MOTION_LEVELS, THEME_KEYS, headingFont, introStyle, loadSettings, motionLevel, type IntroStyle, type MotionLevel, type SettingKey, type Settings } from "../lib/settings.js";
+import { BUTTON_HOVERS, DEFAULT_SETTINGS, HEADING_FONTS, INTRO_STYLES, MOTION_LEVELS, THEME_KEYS, buttonHover, headingFont, introStyle, loadSettings, motionLevel, type ButtonHover, type IntroStyle, type MotionLevel, type SettingKey, type Settings } from "../lib/settings.js";
 import { contrastRatio, isHex, readableOn } from "../lib/color.js";
 import { renderField, validate, errorSummary, type Errors, type FieldSpec } from "../lib/forms.js";
 import { eventDate, formatDate, formatDateTimeShort, stockholmNow } from "../lib/format.js";
@@ -279,6 +279,18 @@ export async function appearancePage(c: RequestContext, session: Session, overri
                 )}
               </div>
             </div>
+            <div class="button-hovers">
+              <p class="field-label" id="knapparnas-hovring">Knapparnas hovring</p>
+              <p class="field-help">Vad som händer när någon för muspekaren över en knapp på webbplatsen. Gäller när rörelsen är Full; med Lugn eller Av byter knappen bara ton. I mobilen syns bara klicket: knappen trycks in och fjädrar tillbaka.</p>
+              <div class="choice-grid" role="radiogroup" aria-labelledby="knapparnas-hovring">
+                ${(Object.keys(BUTTON_HOVERS) as ButtonHover[]).map(
+                  (k) => html`<label class="choice">
+                    <input type="radio" name="button_hover" value="${k}"${buttonHover(s) === k ? html` checked` : ""}>
+                    <span class="choice-body"><span class="choice-label">${BUTTON_HOVERS[k].label}</span><span class="choice-hint">${BUTTON_HOVERS[k].hint}</span> <a class="intro-try" href="/?knappar=${k}" target="_blank" rel="noopener">Prova<span class="sr-only"> ${BUTTON_HOVERS[k].label} (öppnas i ny flik)</span></a></span>
+                  </label>`,
+                )}
+              </div>
+            </div>
             <p class="field-help">Förhandsvisningen här bredvid visar sidan utan rörelse. <a href="/" target="_blank" rel="noopener">Öppna webbplatsen i en ny flik</a> för att se hur det rör sig efter att du har sparat.</p>
           </section>
 
@@ -311,7 +323,7 @@ export async function appearanceSubmit(c: RequestContext, session: Session): Pro
   if (!checkCsrf(c, session, form)) return redirect("/admin/utseende?fel=csrf", 303);
 
   if (form.get("aterstall")) {
-    await c.env.DB.prepare(`DELETE FROM settings WHERE key IN (${[...THEME_KEYS, "font_heading", "motion_level", "intro_enabled", "intro_style"].map(() => "?").join(",")})`).bind(...THEME_KEYS, "font_heading", "motion_level", "intro_enabled", "intro_style").run();
+    await c.env.DB.prepare(`DELETE FROM settings WHERE key IN (${[...THEME_KEYS, "font_heading", "motion_level", "intro_enabled", "intro_style", "button_hover"].map(() => "?").join(",")})`).bind(...THEME_KEYS, "font_heading", "motion_level", "intro_enabled", "intro_style", "button_hover").run();
     await audit(c.env, session, "återställde", "utseende", null, "Färger, typsnitt och rörelse till standard");
     return redirect("/admin/utseende?klart=aterstallt", 303);
   }
@@ -334,6 +346,8 @@ export async function appearanceSubmit(c: RequestContext, session: Session): Pro
   updates.push(["intro_enabled", form.get("intro_enabled") === "pa" ? "pa" : "av"]);
   const intro = String(form.get("intro_style") ?? "sigill");
   updates.push(["intro_style", intro in INTRO_STYLES ? intro : "sigill"]);
+  const hover = String(form.get("button_hover") ?? "genomslag");
+  updates.push(["button_hover", hover in BUTTON_HOVERS ? hover : "genomslag"]);
 
   const s = await loadSettings(c.env.DB);
   const res = await handleUpload(c.env, form, "logo", "image", "logo", session.user.email);
@@ -343,7 +357,7 @@ export async function appearanceSubmit(c: RequestContext, session: Session): Pro
   if (Object.keys(errors).length) return appearancePage(c, session, override, errors, 422);
   // Den gamla logotypen ligger kvar i bildbanken och kan väljas igen.
   await saveSettings(c.env.DB, session, updates);
-  await audit(c.env, session, "ändrade", "utseende", null, `Färger: ${THEME_KEYS.map((k) => override[k]).join(", ")}; rubriker: ${font}; rörelse: ${motion}`);
+  await audit(c.env, session, "ändrade", "utseende", null, `Färger: ${THEME_KEYS.map((k) => override[k]).join(", ")}; rubriker: ${font}; rörelse: ${motion}; knappar: ${hover in BUTTON_HOVERS ? hover : "genomslag"}`);
   return redirect("/admin/utseende?klart=sparat", 303);
 }
 

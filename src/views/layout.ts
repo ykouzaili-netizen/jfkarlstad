@@ -1,5 +1,5 @@
 import { html, raw, safeUrl, type SafeHtml } from "../lib/html.js";
-import { blockColorCss, ek, markColorAreas, pageColorCss, pageExtraColorCss, pageIdForPath, HEADING_FONTS, headingFont, imageFits, introStyle, isMarked, motionLevel, siteLayout, themeCss, type Settings } from "../lib/settings.js";
+import { blockColorCss, buttonHover, ek, markColorAreas, pageColorCss, pageExtraColorCss, pageIdForPath, HEADING_FONTS, headingFont, imageFits, introStyle, isMarked, motionLevel, siteLayout, themeCss, type Settings } from "../lib/settings.js";
 import { textStyleCss } from "../lib/pagelayout.js";
 import { imageFitCss } from "../lib/imagefit.js";
 import { telHref } from "../lib/format.js";
@@ -9,7 +9,7 @@ import { icon } from "./icons.js";
 import { isActive, visibleMenu } from "./nav.js";
 
 /** Höj när CSS/JS ändras, så att webbläsare hämtar nya filer (de cachas ett år). */
-export const ASSET_VERSION = "121";
+export const ASSET_VERSION = "122";
 
 export interface PageMeta {
   title: string;
@@ -238,7 +238,7 @@ export function layout(c: RequestContext, s: Settings, meta: PageMeta, content: 
   const bodyClass = [c.preview ? "is-preview" : "", c.editMap ? "is-editmap" : "", meta.overlayHeader ? "has-overlay-header" : ""].filter(Boolean).join(" ");
 
   const doc = html`<!doctype html>
-<html lang="sv" data-motion="${motion}">
+<html lang="sv" data-motion="${motion}" data-btn-hover="${buttonHover(s)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

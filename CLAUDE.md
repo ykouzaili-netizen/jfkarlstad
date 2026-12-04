@@ -133,6 +133,12 @@ tools/local-preview Reservlösning för förhandsvisning utan wrangler (node:sql
   "(öppnas i ny flik)". "Bli medlem" ska alltid gå via `joinButton()`.
 - **Tillgänglighet:** semantiska element, synligt fokus (`:focus-visible`), skip-link, aria på menyer,
   `prefers-reduced-motion` respekteras globalt i CSS.
+- **Knapparna (`.btn`):** hovring och klick väljs under Utseende → Rörelse → Knapparnas hovring (`button_hover`:
+  `genomslag` standard, `tidvatten`; `<html data-btn-hover>`). Med Rörelse = Full lägger `motion.js` ett täckskikt
+  (`.btn-cover`, aria-hidden, kopia av innehållet i omvända färger) i knappen vid första hovringen och bläcket avslöjar
+  det med `clip-path`; klick ger en ring (`.btn-ring`). Med Lugn/Av, "minska rörelse", i adminpanelen och utan JS byter
+  knappen bara ton (`::after`). Ikoner har klassen `i-<namn>`. `?knappar=tidvatten` provar utan att spara.
+  Test: `tools/e2e/test_button_hover.py`.
 - **CSS/JS-cache:** filerna cachas ett år. Höj `ASSET_VERSION` i `src/views/layout.ts` när `site.css`/`site.js` ändras.
 - **Typsnitt:** självhostade WOFF2 i `public/assets/fonts` (Montserrat, Playfair Display, Cormorant Garamond – OFL).
   Rubriktypsnittet väljs i adminpanelen och sätts via `--font-display`/`--display-scale`.

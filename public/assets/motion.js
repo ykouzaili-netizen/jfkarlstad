@@ -158,7 +158,143 @@
 
   /* ---------- 2. (Siffror räknas inte upp – statistikrutorna står still från början.) ---------- */
 
-  /* ---------- 3. (Knapparnas hovring är ren CSS i site.css – texten rullar inte längre.) ---------- */
+  /* ---------- 3. Knapparna: bläcket (Utseende → Rörelse → Knapparnas hovring) ----------
+   * Första gången muspekaren kommer in över en knapp läggs ett täckskikt (.btn-cover) i den: en kopia av
+   * innehållet i omvända färger, dold för skärmläsare. Bläcket avslöjar skiktet från punkten där pekaren kom in
+   * (Genomslaget) eller nedifrån (Tidvattnet); texten byter alltså färg exakt där bläcket går. Färgerna läses
+   * från knappen själv, så det fungerar i alla färgset. Klick ger en ring, även i mobilen.
+   * ?knappar=genomslag|tidvatten i adressen provar ett utseende utan att spara (länken Prova i adminpanelen). */
+
+  if (FULL) (function () {
+    var tryStyle = /[?&]knappar=(genomslag|tidvatten)\b/.exec(location.search);
+    if (tryStyle) root.setAttribute("data-btn-hover", tryStyle[1]);
+    var TIDE = root.getAttribute("data-btn-hover") === "tidvatten";
+    var SKIP = ".btn-ghost, .btn-danger-ghost, .btn-move, .insta-feed .btn";
+    var ARROWS = "svg.i-arrowRight, svg.i-external";
+
+    function usable(btn) {
+      return btn && !btn.disabled && btn.getAttribute("aria-disabled") !== "true" && !btn.matches(SKIP);
+    }
+    function opaque(c) {
+      var m = c && c.match(/[\d.]+/g);
+      return !!m && m.length >= 3 && (m.length < 4 || parseFloat(m[3]) > 0.5);
+    }
+    /** Färgen bakom knappen: knappens egen bakgrund, annars närmaste förälder som har en. */
+    function paperOf(btn) {
+      for (var n = btn; n && n.nodeType === 1; n = n.parentElement) {
+        var bg = getComputedStyle(n).backgroundColor;
+        if (opaque(bg)) return bg;
+      }
+      return getComputedStyle(root).getPropertyValue("--c-bg") || "#fff";
+    }
+    /** Pilen får en tvilling som glider in när den gamla glider ut. */
+    function pairArrows(btn) {
+      $$(ARROWS, btn).forEach(function (svg) {
+        if (svg.parentNode.classList && svg.parentNode.classList.contains("btn-arw")) return;
+        var size = svg.getBoundingClientRect().width || 18;
+        var wrap = document.createElement("span");
+        wrap.className = "btn-arw" + (svg.classList.contains("i-external") ? " is-ext" : "");
+        wrap.setAttribute("aria-hidden", "true");
+        wrap.style.setProperty("--aw", size + "px");
+        svg.parentNode.insertBefore(wrap, svg);
+        wrap.appendChild(svg);
+        wrap.appendChild(svg.cloneNode(true));
+      });
+    }
+    var PINNED = ["background-color", "color", "border-color"];
+    /** Täckskiktet: en kopia av knappens innehåll, byggs om vid varje hovring (texten kan ha ändrats, t.ex. "Lagd i korgen"). */
+    function coverOf(btn) {
+      var c = btn.querySelector(":scope > .btn-cover");
+      if (!c) {
+        c = document.createElement("span");
+        c.className = "btn-cover";
+        c.setAttribute("aria-hidden", "true");
+        btn.classList.add("has-cover");
+      }
+      pairArrows(btn);
+      var parts = document.createDocumentFragment();
+      Array.prototype.forEach.call(btn.childNodes, function (n) {
+        if (n !== c && !(n.classList && n.classList.contains("btn-ring"))) parts.appendChild(n.cloneNode(true));
+      });
+      $$(".sr-only, [id]", parts).forEach(function (n) { if (n.classList.contains("sr-only")) n.remove(); else n.removeAttribute("id"); });
+      c.textContent = "";
+      c.appendChild(parts);
+      if (!c.parentNode) btn.appendChild(c);
+      return c;
+    }
+    /** Knappens egna färger läses innan dess hovringsfärger hunnit börja (övergången står på sin första bild)
+     *  och låses medan bläcket syns, så att t.ex. konturknappar inte fylls i CSS före bläcket. */
+    function pin(btn) {
+      window.clearTimeout(btn._unpin);
+      if (btn._ink) return;
+      var cs = getComputedStyle(btn);
+      btn._ink = { fg: cs.color, bg: cs.backgroundColor, bd: cs.borderTopColor };
+      btn.style.setProperty("background-color", btn._ink.bg, "important");
+      btn.style.setProperty("color", btn._ink.fg, "important");
+      btn.style.setProperty("border-color", btn._ink.bd, "important");
+    }
+    function unpinLater(btn) {
+      window.clearTimeout(btn._unpin);
+      btn._unpin = window.setTimeout(function () {
+        if (btn.classList.contains("is-ink")) return;
+        PINNED.forEach(function (p) { btn.style.removeProperty(p); });
+        btn._ink = null;
+      }, 520);
+    }
+    function point(btn, e) {
+      var r = btn.getBoundingClientRect();
+      btn.style.setProperty("--x", (e.clientX - r.left - btn.clientLeft) + "px");
+      btn.style.setProperty("--y", (e.clientY - r.top - btn.clientTop) + "px");
+      btn.style.setProperty("--r", (Math.hypot(r.width, r.height) + 4) + "px");
+    }
+    function enter(btn, e) {
+      pin(btn);
+      var c = coverOf(btn);
+      c.style.setProperty("--btn-ink", btn._ink.fg);
+      c.style.setProperty("--btn-paper", paperOf(btn));
+      point(btn, e);
+      void c.offsetWidth; // utgångsläget måste vara ritat innan bläcket börjar
+      btn.classList.add("is-ink");
+    }
+
+    var hoverable = window.matchMedia("(hover: hover) and (pointer: fine)");
+    document.addEventListener("pointerover", function (e) {
+      if (e.pointerType !== "mouse" || !hoverable.matches) return;
+      var btn = e.target.closest && e.target.closest(".btn");
+      if (!usable(btn) || (e.relatedTarget && btn.contains(e.relatedTarget))) return;
+      enter(btn, e);
+    });
+    document.addEventListener("pointerout", function (e) {
+      var btn = e.target.closest && e.target.closest(".btn.is-ink");
+      if (!btn || (e.relatedTarget && btn.contains(e.relatedTarget))) return;
+      point(btn, e);
+      btn.classList.remove("is-ink");
+      unpinLater(btn);
+    });
+    if (TIDE) document.addEventListener("pointermove", function (e) {
+      var btn = e.target.closest && e.target.closest(".btn.is-ink");
+      if (btn) point(btn, e);
+    }, { passive: true });
+
+    // Klick: en ring som sprids lika långt runt hela kapseln.
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest && e.target.closest(".btn");
+      if (!usable(btn) || !btn.animate) return;
+      var cs = getComputedStyle(btn);
+      var ring = document.createElement("span");
+      ring.className = "btn-ring";
+      ring.setAttribute("aria-hidden", "true");
+      ring.style.setProperty("--ring", opaque(cs.borderTopColor) ? cs.borderTopColor : cs.color);
+      btn.appendChild(ring);
+      var w = btn.offsetWidth, h = btn.offsetHeight, gap = 14;
+      ring.animate(
+        [{ transform: "scale(1)", opacity: 0.9 }, { transform: "scale(" + (w + 2 * gap) / w + "," + (h + 2 * gap) / h + ")", opacity: 0 }],
+        { duration: 650, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }
+      ).finished.then(function () { ring.remove(); }, function () { ring.remove(); });
+    });
+    // Utan den här lyssnaren visar iOS Safari inte :active när man trycker.
+    document.addEventListener("touchstart", function () {}, { passive: true });
+  })();
 
   /* ---------- 4. Genvägsmenyn: markera rubriken man hoppar till ---------- */
 

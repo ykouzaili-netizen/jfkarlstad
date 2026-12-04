@@ -27,6 +27,8 @@ const EXTRA_DEFAULTS = {
   intro_enabled: "pa",
   /** Introts utseende, se INTRO_STYLES. */
   intro_style: "sigill",
+  /** Knapparnas hovring när rörelsen är Full, se BUTTON_HOVERS. */
+  button_hover: "genomslag",
   color_background: "#fff7d6",
   color_accent: "#f1cc4d",
   color_button: "#f1cc4d",
@@ -89,6 +91,17 @@ export const INTRO_STYLES = {
   blanda: { label: "Blanda", hint: "Ett av utseendena ovan – olika varje gång någon kommer till sidan" },
 } as const;
 export type IntroStyle = keyof typeof INTRO_STYLES;
+
+/** Knapparnas hovring (motion.js + site.css). Gäller bara när rörelsen är Full – annars byter knappen bara ton. */
+export const BUTTON_HOVERS = {
+  genomslag: { label: "Genomslaget", hint: "Bläck fyller knappen från punkten där muspekaren kommer in, och texten byter färg exakt där bläcket går fram (standard)" },
+  tidvatten: { label: "Tidvattnet", hint: "Bläcket stiger nedifrån som en vätska, med en välvd yta som sträcker sig mot muspekaren" },
+} as const;
+export type ButtonHover = keyof typeof BUTTON_HOVERS;
+
+export function buttonHover(s: Settings): ButtonHover {
+  return s.button_hover in BUTTON_HOVERS ? (s.button_hover as ButtonHover) : "genomslag";
+}
 
 export function introStyle(s: Settings): IntroStyle {
   return s.intro_style in INTRO_STYLES ? (s.intro_style as IntroStyle) : "sigill";
