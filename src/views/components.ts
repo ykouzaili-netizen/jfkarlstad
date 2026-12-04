@@ -76,8 +76,10 @@ export function partnerLogo(p: PartnerRow, size: "lg" | "sm" = "lg"): SafeHtml {
 
 /** Partnerkort (startsidan och partnersidan). */
 export function partnerCard(s: Settings, p: PartnerRow): SafeHtml {
-  // Ingen etikett på kortet: avsnittets rubrik säger redan om det är huvudsamarbetspartner eller samarbetspartner.
+  // Etiketten i små versaler är kvar med flit (beställarens val 4 dec 2026: korten är bättre så).
+  const kickerKey = p.tier === "huvud" ? "partner_main_kicker" : "partner_kicker";
   return html`<li class="partner-card"${ec(s, `/admin/partners/${p.id}`, `Partner › ${p.name}`)}>
+    <span class="partner-kicker"${ek(s, kickerKey)}>${s[kickerKey]}</span>
     <div class="partner-logo-wrap">${partnerLogo(p, "lg")}</div>
     <p class="partner-tagline">${p.tagline}</p>
     <a class="card-link arrow-link" href="/partners/${p.slug}">${s.read_more}<span class="sr-only"> om ${p.name}</span>${icon("arrowRight", "icon icon-sm")}</a>

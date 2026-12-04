@@ -1120,7 +1120,7 @@ main:focus { outline: none; }
   transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 .partner-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-.partner-kicker { font-size: 0.8125rem; font-weight: 600; color: var(--c-muted); }
+.partner-kicker { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--c-muted); } /* medvetet kvar, se partnerCard() */
 .partner-logo-wrap { display: flex; align-items: center; min-height: 96px; }
 .partner-logo-lg { max-height: 64px; max-width: 220px; object-fit: contain; }
 .partner-logo-sm { max-height: 36px; max-width: 150px; object-fit: contain; }
