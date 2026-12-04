@@ -158,25 +158,7 @@
 
   /* ---------- 2. (Siffror räknas inte upp – statistikrutorna står still från början.) ---------- */
 
-  /* ---------- 3. Knappar: texten rullar vid hovring ---------- */
-
-  if (FULL && window.matchMedia("(hover: hover)").matches) {
-    $$("a.btn").forEach(function (btn) {
-      if (btn.querySelector(".btn-roll") || btn.closest(".insta-feed")) return;
-      var a = document.createElement("span");
-      a.className = "btn-roll-a";
-      while (btn.firstChild) a.appendChild(btn.firstChild);
-      var b = a.cloneNode(true);
-      b.className = "btn-roll-b";
-      b.setAttribute("aria-hidden", "true");
-      $$(".sr-only, [id]", b).forEach(function (n) { if (n.classList.contains("sr-only")) n.remove(); else n.removeAttribute("id"); });
-      var wrap = document.createElement("span");
-      wrap.className = "btn-roll";
-      wrap.appendChild(a);
-      wrap.appendChild(b);
-      btn.appendChild(wrap);
-    });
-  }
+  /* ---------- 3. (Knapparnas hovring är ren CSS i site.css – texten rullar inte längre.) ---------- */
 
   /* ---------- 4. Genvägsmenyn: markera rubriken man hoppar till ---------- */
 
