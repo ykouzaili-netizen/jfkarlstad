@@ -56,7 +56,7 @@ export async function jobsPage(c: RequestContext): Promise<Response> {
   const shown = kind ? jobs.filter((j) => j.kind === kind) : jobs;
 
   const content = html`
-    ${pageHeader(s, { kickerKey: "jobs_kicker", hero: "jobs", titleKey: "jobs_title", leadKey: "jobs_lead" })}
+    ${pageHeader(s, { hero: "jobs", titleKey: "jobs_title", leadKey: "jobs_lead" })}
     <section class="section section-tight-top${sc(s, "jobs_list")}">
       <div class="container">
         ${kindsInUse.length > 1

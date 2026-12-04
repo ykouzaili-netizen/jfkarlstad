@@ -367,7 +367,7 @@ export const PAGES = [
 
   page("om-oss", "Om oss", "/om-oss", [
     sec("topp", "Sidans topp", [
-      text("about_kicker", "Liten etikett ovanför rubriken", "Om oss", small),
+      text("about_kicker", "Sidans namn i webbläsarens flik och i brödsmulor", "Om oss", small),
       text("about_title", "Rubrik", "Om Juridiska Föreningen i Karlstad", { required: true }),
       area("about_lead", "Ingress", "En ideell studentförening av och för juriststudenter vid Karlstads universitet – sedan 2011."),
       text("about_cta_engage", "Knapp till Engagera dig", "Engagera dig", small),
@@ -555,7 +555,6 @@ export const PAGES = [
 
   page("nominera", "Nominera till hedersmedlemskap", "/nominera", [
     sec("topp", "Sidans topp", [
-      text("nominate_kicker", "Liten etikett ovanför rubriken", "Hedersmedlemskap", small),
       text("nominate_title", "Rubrik", "Nominera någon till hedersmedlemskap", { required: true }),
       area("nominate_lead", "Ingress", "Känner du någon som genom sitt engagemang har gjort en särskilt stor insats för JFK? Berätta för oss – styrelsen går igenom alla nomineringar inför varje utdelning."),
       ...heroFields("nominate"),
@@ -592,7 +591,6 @@ export const PAGES = [
 
   page("bli-medlem", "Bli medlem", "/bli-medlem", [
     sec("topp", "Sidans topp", [
-      text("member_kicker", "Liten etikett ovanför rubriken", "Medlemskap", small),
       text("member_title", "Rubrik", "Bli medlem i JFK", { required: true }),
       area("member_lead", "Ingress", "Som medlem får du en stark social och professionell gemenskap under hela studietiden."),
       text("member_price", "Pris", "", { help: "T.ex. ”250 kr för hela utbildningen”. Lämna tomt för att inte visa något pris." }),
@@ -626,7 +624,7 @@ export const PAGES = [
 
   page("for-studenter", "För studenter", "/for-studenter", [
     sec("topp", "Sidans topp", [
-      text("students_kicker", "Liten etikett ovanför rubriken", "För studenter", small),
+      text("students_kicker", "Sidans namn i webbläsarens flik", "För studenter", small),
       text("students_title", "Rubrik", "Studier och studentliv", { required: true }),
       area("students_lead", "Ingress", "Allt du behöver veta om studierna, kursombuden, idrotten och livet runt omkring."),
       ...heroFields("students"),
@@ -741,7 +739,6 @@ export const PAGES = [
 
   page("karriar", "Jobb och praktik", "/karriar", [
     sec("topp", "Sidans topp", [
-      text("jobs_kicker", "Liten etikett ovanför rubriken", "För studenter", small),
       text("jobs_title", "Rubrik", "Jobb och praktik", { required: true }),
       area("jobs_lead", "Ingress", "Lediga praktikplatser, sommarnotarietjänster, traineeprogram och jobb – främst hos våra samarbetspartners."),
       ...heroFields("jobs"),
@@ -777,7 +774,6 @@ export const PAGES = [
 
   page("engagera-dig", "Engagera dig", "/engagera-dig", [
     sec("topp", "Sidans topp", [
-      text("engage_kicker", "Liten etikett ovanför rubriken", "Om oss", small),
       text("engage_title", "Rubrik", "Engagera dig i JFK", { required: true }),
       area("engage_lead", "Ingress", "Föreningen drivs av studenter – och det finns alltid plats för fler. Ett uppdrag i JFK ger nya vänner, värdefull erfarenhet och något extra att skriva i cv:t."),
       ...heroFields("engage"),
@@ -896,7 +892,7 @@ export const PAGES = [
 
   page("for-foretag", "För företag", "/for-foretag", [
     sec("topp", "Sidans topp", [
-      text("companies_kicker", "Liten etikett ovanför rubriken", "För företag", small),
+      text("companies_kicker", "Sidans namn i webbläsarens flik", "För företag", small),
       text("companies_title", "Rubrik", "Samarbeta med JFK", { required: true }),
       area("companies_lead", "Ingress", "Nå framtidens jurister tidigt – på campus, på våra evenemang och i våra kanaler."),
       text("companies_cta", "Knapp", "Kontakta oss", small),
@@ -986,7 +982,7 @@ export const PAGES = [
 
   page("partners", "Partners", "/partners", [
     sec("lista", "Sidan med alla partners", [
-      text("partners_kicker", "Liten etikett ovanför rubriken", "Partners", small),
+      text("partners_kicker", "Sidans namn i webbläsarens flik och i brödsmulor", "Partners", small),
       text("partners_title", "Rubrik", "Våra samarbetspartners", { required: true }),
       ...heroFields("partners"),
       text("partners_main_title", "Underrubrik för huvudpartners", "Huvudsamarbetspartners", small),
@@ -1018,7 +1014,6 @@ export const PAGES = [
 
   page("aktuellt", "Nyheter", "/aktuellt", [
     sec("lista", "Nyhetslistan", [
-      text("news_kicker", "Liten etikett ovanför rubriken", "Aktuellt", small),
       text("news_title", "Rubrik", "Nyheter", { required: true }),
       area("news_lead", "Ingress", "Det senaste från föreningen – evenemang, beslut och annat som är bra att veta."),
       ...heroFields("news"),
@@ -1038,7 +1033,6 @@ export const PAGES = [
 
   page("kalender", "Kalender", "/kalender", [
     sec("topp", "Kalendern", [
-      text("cal_kicker", "Liten etikett ovanför rubriken", "Aktuellt", small),
       text("cal_title", "Rubrik", "Kalender", { required: true }),
       area("cal_lead", "Ingress", "Sittningar, föreläsningar, arbetsmarknadsdagar och mycket mer. Biljetter till medlemsevenemang köper du via Hitract."),
       ...heroFields("cal"),
@@ -1095,7 +1089,6 @@ export const PAGES = [
 
   page("dokument", "Dokument", "/dokument", [
     sec("topp", "Sidan", [
-      text("docs_kicker", "Liten etikett ovanför rubriken", "Om oss", small),
       text("docs_title", "Rubrik", "Dokument och protokoll", { required: true }),
       area("docs_lead", "Ingress", "Stadgar, styrdokument och protokoll. Som medlem förbinder du dig att följa stadgarna och gällande styrdokument."),
       ...heroFields("docs"),
@@ -1134,7 +1127,6 @@ export const PAGES = [
 
   page("faq", "Vanliga frågor", "/faq", [
     sec("topp", "Sidan", [
-      text("faq_kicker", "Liten etikett ovanför rubriken", "Hjälp", small),
       text("faq_title", "Rubrik", "Vanliga frågor", { required: true }),
       area("faq_lead", "Ingress", "Svar på det vi oftast får frågor om. Hittar du inte svaret? Hör av dig till oss."),
       ...heroFields("faq"),
@@ -1156,7 +1148,7 @@ export const PAGES = [
 
   page("jf-paverka", "JF Påverka", "/jf-paverka", [
     sec("topp", "Sidans topp", [
-      text("paverka_kicker", "Liten etikett ovanför rubriken", "JF Påverka", small),
+      text("paverka_kicker", "Sidans namn i webbläsarens flik", "JF Påverka", small),
       text("paverka_page_title", "Rubrik", "Gör din röst hörd", { required: true }),
       area("paverka_lead", "Ingress", "Gör din röst hörd i JFK. Lämna synpunkter, rapportera problem eller föreslå ett eget initiativ."),
       ...heroFields("paverka"),
@@ -1533,7 +1525,7 @@ export const PAGES = [
 
   page("kontakt", "Kontakt", "/kontakt", [
     sec("topp", "Sidans topp", [
-      text("contact_kicker", "Liten etikett ovanför rubriken", "Kontakt", small),
+      text("contact_kicker", "Sidans namn i webbläsarens flik", "Kontakt", small),
       text("contact_title", "Rubrik", "Hör av dig till oss", { required: true }),
       area("contact_lead", "Ingress", "Har du en fråga om medlemskap, evenemang eller samarbeten? Fyll i formuläret så återkommer vi så snart vi kan."),
       ...heroFields("contact"),
@@ -1643,7 +1635,6 @@ export const PAGES = [
 
   page("integritet", "Integritet och kakor", "/integritetspolicy", [
     sec("topp", "Integritetspolicyn – inledning", [
-      text("privacy_kicker", "Liten etikett ovanför rubriken", "Integritet", small),
       text("privacy_title", "Rubrik", "Integritetspolicy", { required: true }),
       area("privacy_lead", "Ingress", "Så behandlar vi personuppgifter. Kort sagt: vi samlar bara in det vi behöver, vi använder inga spårningskakor eller analysverktyg, och vi säljer eller delar aldrig dina uppgifter för reklam."),
       text("privacy_updated", "Senast uppdaterad", "17 oktober 2026", { required: true, help: "Ändra datumet när innehållet i policyn ändras i sak." }),

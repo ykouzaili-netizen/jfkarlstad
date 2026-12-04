@@ -271,7 +271,7 @@ export async function contactPage(c: RequestContext, values?: Values, errors?: E
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${s.address_street}, ${s.address_city}`)}`;
   const withMail = board.filter((b) => b.email);
   const content = html`
-    ${pageHeader(s, { kickerKey: "contact_kicker", hero: "contact", titleKey: "contact_title", leadKey: "contact_lead" })}
+    ${pageHeader(s, { hero: "contact", titleKey: "contact_title", leadKey: "contact_lead" })}
     <section class="section section-tight-top${sc(s, "contact_form")}">
       <div class="container form-layout">
         <div>
@@ -326,7 +326,6 @@ export async function companiesPage(c: RequestContext, values?: Values, errors?:
     .filter((st) => s[st.titleKey]);
   const content = html`
     ${pageHeader(s, {
-      kickerKey: "companies_kicker",
       hero: "companies", titleKey: "companies_title",
       leadKey: "companies_lead",
       actions: html`<a class="btn btn-primary btn-lg" href="#kontakta-oss"${ek(s, "companies_cta")}>${s.companies_cta}</a><a class="arrow-link" href="/partners"${ek(s, "companies_partners_link")}>${s.companies_partners_link}${icon("arrowRight", "icon icon-sm")}</a>`,
@@ -344,7 +343,7 @@ export async function companiesPage(c: RequestContext, values?: Values, errors?:
           ${reasons.length
             ? html`<div class="why-reasons">
                 <h3 class="why-reasons-title"${ek(s, "companies_reasons_title")}>${s.companies_reasons_title}</h3>
-                <ul>${reasons.map((r, i) => html`<li><span class="why-reason-num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><div><h4${ek(s, r.titleKey)}>${s[r.titleKey]}</h4><p${ek(s, r.textKey)}>${s[r.textKey]}</p></div></li>`)}</ul>
+                <ul>${reasons.map((r) => html`<li><div><h4${ek(s, r.titleKey)}>${s[r.titleKey]}</h4><p${ek(s, r.textKey)}>${s[r.textKey]}</p></div></li>`)}</ul>
               </div>`
             : ""}
         </div>
@@ -427,7 +426,7 @@ function preselectType(c: RequestContext): Values | undefined {
 export async function paverkaPage(c: RequestContext, values?: Values, errors?: Errors, topError?: string, status = 200): Promise<Response> {
   const s = await loadSettings(c.env.DB, c.preview);
   const content = html`
-    ${pageHeader(s, { kickerKey: "paverka_kicker", hero: "paverka", titleKey: "paverka_page_title", leadKey: "paverka_lead" })}
+    ${pageHeader(s, { hero: "paverka", titleKey: "paverka_page_title", leadKey: "paverka_lead" })}
     <section class="section section-tight-top${sc(s, "paverka_form")}">
       <div class="container form-layout">
         <div id="paverka-formular">
@@ -466,7 +465,7 @@ export async function engagePage(c: RequestContext, values?: Values, errors?: Er
   // Formuläret byggs bara när anmälan är öppen (det kräver bl.a. en tidstoken).
   const formHtml = signup.open ? await formBlock(c, s, "engagemang", fieldsFor("engagemang", s, positions, committees), formValues, errors, topError) : html``;
   const content = html`
-    ${pageHeader(s, { kickerKey: "engage_kicker", hero: "engage", titleKey: "engage_title", leadKey: "engage_lead" })}
+    ${pageHeader(s, { hero: "engage", titleKey: "engage_title", leadKey: "engage_lead" })}
     ${arrange(s, "engagera-dig", {
       uppdrag: (prev) => html`
     <section class="section${prev === null ? " section-tight-top" : ""}" aria-labelledby="lediga-uppdrag">
@@ -673,7 +672,7 @@ export async function nominatePage(c: RequestContext, values?: Values, errors?: 
   const formValues = values ?? (chosen ? { utmarkelse: chosen.slice(0, 120) } : {});
   const steps = lines(s.nominate_steps);
   const content = html`
-    ${pageHeader(s, { kickerKey: "nominate_kicker", hero: "nominate", titleKey: "nominate_title", leadKey: "nominate_lead" })}
+    ${pageHeader(s, { hero: "nominate", titleKey: "nominate_title", leadKey: "nominate_lead" })}
     <section class="section section-tight-top${sc(s, "nominate_form")}">
       <div class="container form-layout">
         <div>

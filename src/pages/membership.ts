@@ -19,7 +19,6 @@ export async function membershipPage(c: RequestContext): Promise<Response> {
 
   const content = html`
     ${pageHeader(s, {
-      kickerKey: "member_kicker",
       hero: "member", titleKey: "member_title",
       leadKey: "member_lead",
       actions: html`${joinButton(s, { className: "btn btn-primary btn-lg" })}${s.member_price ? html`<p class="price-note"${ek(s, "member_price")}>${s.member_price}</p>` : ""}`,

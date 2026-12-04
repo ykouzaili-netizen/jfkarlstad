@@ -62,7 +62,7 @@ export async function partnersPage(c: RequestContext): Promise<Response> {
   const main = partners.filter((p) => p.tier === "huvud");
   const others = partners.filter((p) => p.tier !== "huvud");
   const content = html`
-    ${pageHeader(s, { kickerKey: "partners_kicker", hero: "partners", titleKey: "partners_title", leadKey: "partners_lead" })}
+    ${pageHeader(s, { hero: "partners", titleKey: "partners_title", leadKey: "partners_lead" })}
     <section class="section section-tight-top${sc(s, "partners_list")}">
       <div class="container">
         ${main.length
@@ -194,7 +194,7 @@ export async function newsListPage(c: RequestContext): Promise<Response> {
   if (page > pages) return notFoundPage(c);
 
   const content = html`
-    ${pageHeader(s, { kickerKey: "news_kicker", hero: "news", titleKey: "news_title", leadKey: "news_lead" })}
+    ${pageHeader(s, { hero: "news", titleKey: "news_title", leadKey: "news_lead" })}
     <section class="section section-tight-top${sc(s, "news_list")}">
       <div class="container">
         ${news.length ? html`<div class="card-grid">${news.map((n) => newsCard(s, n, 2))}</div>` : emptyState(s.news_empty, ek(s, "news_empty"))}
@@ -448,7 +448,7 @@ export async function documentsPage(c: RequestContext): Promise<Response> {
   const filtering = Boolean(q || cat);
 
   const content = html`
-    ${pageHeader(s, { kickerKey: "docs_kicker", hero: "docs", titleKey: "docs_title", leadKey: "docs_lead" })}
+    ${pageHeader(s, { hero: "docs", titleKey: "docs_title", leadKey: "docs_lead" })}
     <section class="section section-tight-top${sc(s, "docs_list")}">
       <div class="container">
         <form class="doc-filter" method="get" action="/dokument" role="search" data-doc-filter>
@@ -629,7 +629,7 @@ export async function faqPage(c: RequestContext): Promise<Response> {
     mainEntity: items.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
   };
   const content = html`
-    ${pageHeader(s, { kickerKey: "faq_kicker", hero: "faq", titleKey: "faq_title", leadKey: "faq_lead" })}
+    ${pageHeader(s, { hero: "faq", titleKey: "faq_title", leadKey: "faq_lead" })}
     <section class="section section-tight-top faq-page faq-page--${style}${sc(s, "faq_list")}">
       <div class="container${style === "register" ? "" : " narrow"}">
         ${groups.size

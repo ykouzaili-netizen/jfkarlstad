@@ -80,8 +80,7 @@ function hero(s: Settings): SafeHtml {
     const key = s[`about_image_${n}` as const];
     return key ? { key, alt: s[`about_image_${n}_alt` as const], setting: `about_image_${n}` } : null;
   };
-  const copy = html`<p class="page-kicker"${ek(s, "about_kicker")}>${s.about_kicker}</p>
-    <h1 class="page-title" id="om-oss-titel"${ek(s, "about_title")}>${s.about_title}</h1>
+  const copy = html`<h1 class="page-title" id="om-oss-titel"${ek(s, "about_title")}>${s.about_title}</h1>
     <p class="page-lead"${ek(s, "about_lead")}>${s.about_lead}</p>
     <div class="page-actions">
       ${joinButton(s, { className: "btn btn-primary" })}

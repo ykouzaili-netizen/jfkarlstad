@@ -196,7 +196,7 @@ async function monthView(c: RequestContext): Promise<Response> {
   </div>`;
 
   const content = html`
-    ${pageHeader(s, { kickerKey: "cal_kicker", hero: "cal", titleKey: "cal_title", leadKey: "cal_lead", actions: subscribePanel(c, s) })}
+    ${pageHeader(s, { hero: "cal", titleKey: "cal_title", leadKey: "cal_lead", actions: subscribePanel(c, s) })}
     <section class="section section-tight-top${sc(s, "calendar_month")}" aria-labelledby="kalender-manad" data-cal-month>
       <div class="container">
         ${monthNav}
@@ -334,7 +334,7 @@ async function listView(c: RequestContext): Promise<Response> {
   }
 
   const content = html`
-    ${pageHeader(s, { kickerKey: "cal_kicker", hero: "cal", titleKey: "cal_title", leadKey: "cal_lead", actions: subscribePanel(c, s) })}
+    ${pageHeader(s, { hero: "cal", titleKey: "cal_title", leadKey: "cal_lead", actions: subscribePanel(c, s) })}
     <section class="section section-tight-top${sc(s, "calendar_month")}">
       <div class="container">
         <div class="cal-toolbar cal-toolbar-list">${viewSwitch(s, "lista")}</div>

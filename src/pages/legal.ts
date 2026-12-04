@@ -43,7 +43,7 @@ export async function privacyPage(c: RequestContext): Promise<Response> {
   const vars = privacyVars(s);
 
   const content = html`
-    ${pageHeader(s, { kickerKey: "privacy_kicker", titleKey: "privacy_title", leadKey: "privacy_lead" })}
+    ${pageHeader(s, { titleKey: "privacy_title", leadKey: "privacy_lead" })}
     <section class="section section-tight-top${sc(s, "privacy_body")}">
       <div class="container narrow prose prose-lg legal">
         <h2${ek(s, "privacy_controller_title")}>${s.privacy_controller_title}</h2>
@@ -83,7 +83,7 @@ export async function privacyPage(c: RequestContext): Promise<Response> {
 export async function cookiesPage(c: RequestContext): Promise<Response> {
   const s = await loadSettings(c.env.DB, c.preview);
   const content = html`
-    ${pageHeader(s, { kickerKey: "privacy_kicker", titleKey: "cookies_title", leadKey: "cookies_lead" })}
+    ${pageHeader(s, { titleKey: "cookies_title", leadKey: "cookies_lead" })}
     <section class="section section-tight-top${sc(s, "cookies_body")}">
       <div class="container narrow prose prose-lg legal">
         <h2${ek(s, "cookies_table_title")}>${s.cookies_table_title}</h2>

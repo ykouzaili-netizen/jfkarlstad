@@ -35,7 +35,7 @@ export async function studentsPage(c: RequestContext): Promise<Response> {
     .map(({ href, labelKey }) => ({ href, labelKey }));
 
   const content = html`
-    ${pageHeader(s, { kickerKey: "students_kicker", hero: "students", titleKey: "students_title", leadKey: "students_lead", nav })}
+    ${pageHeader(s, { hero: "students", titleKey: "students_title", leadKey: "students_lead", nav })}
     ${arrange(s, "for-studenter", {
       studera: (prev) => study(s, prev === null),
       jobb: (prev) => jobs(s, prev === null || prev === "studera"),

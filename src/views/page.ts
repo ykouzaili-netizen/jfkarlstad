@@ -80,11 +80,11 @@ export function photoTop(opts: { style: HeroStyle; hasPhoto: boolean; copy: Safe
  */
 export function pageHeader(
   s: Settings,
-  opts: { kickerKey?: SettingKey; titleKey: SettingKey; leadKey?: SettingKey; actions?: SafeHtml; nav?: SectionNavItem[]; hero?: string },
+  opts: { titleKey: SettingKey; leadKey?: SettingKey; actions?: SafeHtml; nav?: SectionNavItem[]; hero?: string },
 ): SafeHtml {
   const lead = opts.leadKey ? s[opts.leadKey] : "";
-  const copy = html`${opts.kickerKey ? html`<p class="page-kicker"${ek(s, opts.kickerKey)}>${s[opts.kickerKey]}</p>` : ""}
-      <h1 class="page-title"${ek(s, opts.titleKey)}>${s[opts.titleKey]}</h1>
+  // Ingen etikett ovanför rubriken (granskningen 4 dec 2026): sidans namn står redan i menyn och i rubriken.
+  const copy = html`<h1 class="page-title"${ek(s, opts.titleKey)}>${s[opts.titleKey]}</h1>
       ${lead ? html`<p class="page-lead"${ek(s, opts.leadKey!)}>${lead}</p>` : ""}
       ${opts.actions ? html`<div class="page-actions">${opts.actions}</div>` : ""}`;
   const nav = opts.nav?.length ? sectionNav(s, opts.nav) : "";

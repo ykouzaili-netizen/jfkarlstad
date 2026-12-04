@@ -93,11 +93,6 @@
     if (delay) el.style.setProperty("--rv-delay", delay + "s");
   }
 
-  // Startsidan: avsnittens rubriker numreras 01, 02 … i den ordning styrelsen har lagt avsnitten.
-  if (FULL && document.querySelector("main > .hero")) {
-    $$("main > section .section-title").forEach(function (h, i) { h.setAttribute("data-n", (i < 9 ? "0" : "") + (i + 1)); });
-  }
-
   // Listorna först: ett kort kommer fram som en helhet, utan att texten i det animeras för sig.
   $$(GROUPS).forEach(function (el) {
     var i = Array.prototype.indexOf.call(el.parentNode.children, el);
