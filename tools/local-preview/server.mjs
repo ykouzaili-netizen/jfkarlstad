@@ -120,10 +120,14 @@ const ASSETS = { fetch: async (req) => staticFile(new URL(typeof req === "string
 // ---------- Miljövariabler (vars från wrangler.jsonc + .dev.vars) ----------
 const jsonc = readFileSync(join(ROOT, "wrangler.jsonc"), "utf8").replace(/^\s*\/\/.*$/gm, "").replace(/,(\s*[}\]])/g, "$1");
 const vars = { ...JSON.parse(jsonc).vars, SITE_URL: `http://localhost:${PORT}` };
-const devVarsFile = existsSync(join(ROOT, ".dev.vars")) ? join(ROOT, ".dev.vars") : join(ROOT, ".dev.vars.example");
+const hasDevVars = existsSync(join(ROOT, ".dev.vars"));
+const devVarsFile = hasDevVars ? join(ROOT, ".dev.vars") : join(ROOT, ".dev.vars.example");
 for (const line of readFileSync(devVarsFile, "utf8").split("\n")) {
   const m = /^([A-Z0-9_]+)=(.*)$/.exec(line.trim());
-  if (m) vars[m[1]] = m[2];
+  // Exempelfilens Turnstile-nyckel (Cloudflares testnyckel) slår inte på robotkontrollen: den kräver att
+  // challenges.cloudflare.com går att nå, annars stoppas varje formulär som "robot" (t.ex. i molnmiljön).
+  // Vill du prova Turnstile lokalt: lägg nycklarna i en egen .dev.vars.
+  if (m && !(m[1] === "TURNSTILE_SECRET_KEY" && !hasDevVars)) vars[m[1]] = m[2];
 }
 // KV-shim (FILES) ovanpå samma diskmapp
 const FILES = {

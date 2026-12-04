@@ -45,7 +45,13 @@ with sync_playwright() as p:
             page.wait_for_timeout(400)
             check(not pop.is_visible(), "rutan stängs när muspekaren lämnar")
             page.click(".cal-nav-btn >> nth=1")
+            # Månaden byts på plats (site.js hämtar den och uppdaterar adressen med pushState) – vänta in adressen.
+            try:
+                page.wait_for_url("**/kalender?manad=2026-09", timeout=5000)
+            except Exception:
+                pass
             check("manad=2026-09" in page.url, "pilen bläddrar till nästa månad")
+            check("september" in page.locator("[data-cal-month]").inner_text().lower(), "september visas efter bytet")
             page.goto(BASE + "/kalender?manad=skräp")
             check(page.locator(".cal-grid").count() == 1, "ogiltig månad visar innevarande månad")
             page.goto(BASE + "/kalender?visa=lista")
