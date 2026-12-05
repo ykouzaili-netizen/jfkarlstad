@@ -490,10 +490,14 @@ main:focus { outline: none; }
 .container.narrow > .section-title { margin-bottom: clamp(20px, 3vw, 32px); }
 .section-surface { background: var(--c-surface); }
 
+/* I smal mobil krymper rubriken lite (7,6vw) så att ett långt ord som "Huvudsamarbetspartners" får plats.
+   Avstavning och radbrytning mitt i ordet är reserver om ordet ändå är för långt. */
 .section-title {
-  font-size: calc(clamp(2rem, 1.45rem + 2.2vw, 3.25rem) * var(--display-scale));
+  font-size: calc(min(clamp(2rem, 1.45rem + 2.2vw, 3.25rem), 7.6vw) * var(--display-scale));
   line-height: 1.08;
   letter-spacing: -0.02em;
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 .section-title-center { text-align: center; max-width: 18ch; margin-inline: auto; }
 
@@ -505,6 +509,7 @@ main:focus { outline: none; }
   gap: 16px 32px;
   margin-bottom: clamp(28px, 4vw, 44px);
 }
+.section-head > * { min-width: 0; }
 .section-lead { margin-top: 14px; max-width: 54ch; color: var(--c-muted); font-size: 1.125rem; }
 .section-link { flex: none; }
 
