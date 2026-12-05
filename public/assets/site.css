@@ -3372,19 +3372,9 @@ img.network-logo[data-img] { object-fit: contain !important; object-position: 50
   [data-motion="lugn"] .hero :is(.hero-next) { animation-delay: 0.6s; }
 }
 
-/* ---------- Undersidornas topp: rubrik, text och bilder kommer fram när sidan öppnas ---------- */
-
-@keyframes m-tile { from { opacity: 0; transform: translate3d(0, 48px, 0) scale(0.96); } }
-@media (prefers-reduced-motion: no-preference) {
-  [data-motion="full"] :is(.page-top-copy, .page-hero > .container) > * { animation: m-rise 1s var(--ease-out) backwards; }
-  [data-motion="full"] :is(.page-top-copy, .page-hero > .container) > :nth-child(2) { animation-delay: 0.1s; }
-  [data-motion="full"] :is(.page-top-copy, .page-hero > .container) > :nth-child(3) { animation-delay: 0.2s; }
-  [data-motion="full"] :is(.page-top-copy, .page-hero > .container) > :nth-child(n + 4) { animation-delay: 0.3s; }
-  [data-motion="full"] .collage-tile { animation: m-tile 1.3s var(--ease-out) 0.2s backwards; }
-  [data-motion="full"] .collage-tile:nth-child(2) { animation-delay: 0.32s; }
-  [data-motion="full"] .collage-tile:nth-child(n + 3) { animation-delay: 0.44s; }
-  [data-motion="lugn"] :is(.page-top-copy, .page-hero > .container, .collage) { animation: m-fade 0.9s ease backwards; }
-}
+/* ---------- Undersidornas topp ----------
+   Toppen står på plats direkt när sidan öppnas. Sidbytet (View Transitions nedan) sköter övergången –
+   en egen toning ovanpå gjorde att rubriken var nästan osynlig den första sekunden. */
 
 /* ---------- Ridån: innehållet glider upp över startsidans topp ----------
    motion.js sätter .has-curtain när toppen finns och nivån är Full. Toppen står kvar (sticky) medan
@@ -3784,13 +3774,12 @@ img.network-logo[data-img] { object-fit: contain !important; object-position: 50
 
 @media (prefers-reduced-motion: no-preference) {
   .site-header { view-transition-name: sidhuvud; }
-  ::view-transition-old(root) { animation: m-vt-out 0.3s var(--ease-io) both; }
-  ::view-transition-new(root) { animation: m-vt-in 0.6s var(--ease-out) both; }
-  html[data-motion="lugn"]::view-transition-old(root) { animation: m-fade-out 0.25s ease both; }
-  html[data-motion="lugn"]::view-transition-new(root) { animation: m-fade 0.4s ease both; }
+  ::view-transition-old(root) { animation: m-fade-out 0.16s ease-out both; }
+  ::view-transition-new(root) { animation: m-vt-in 0.32s var(--ease-out) both; }
+  html[data-motion="lugn"]::view-transition-old(root) { animation: m-fade-out 0.16s ease-out both; }
+  html[data-motion="lugn"]::view-transition-new(root) { animation: m-fade 0.28s ease-out both; }
 }
-@keyframes m-vt-out { to { opacity: 0; transform: translate3d(0, -14px, 0); } }
-@keyframes m-vt-in { from { opacity: 0; transform: translate3d(0, 22px, 0); } }
+@keyframes m-vt-in { from { opacity: 0; transform: translate3d(0, 8px, 0); } }
 @keyframes m-fade-out { to { opacity: 0; } }
 
 /* Utskrift och "minska rörelse": allt framme och stilla, oavsett vad skriptet hunnit göra. */
